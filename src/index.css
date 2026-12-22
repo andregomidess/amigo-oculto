@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-steam-bg: #10141b;
+  --color-steam-bg-light: #1b2838;
+  --color-steam-blue: #66c0f4;
+  --color-steam-blue-dark: #2a475e;
+  --color-steam-gold: #cd9834;
+  --color-steam-text: #c7d5e0;
+  --font-display: "Segoe UI", "Inter", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100dvh;
+  background: var(--color-steam-bg);
+  overscroll-behavior: none;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.safe-top {
+  padding-top: max(1.25rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
